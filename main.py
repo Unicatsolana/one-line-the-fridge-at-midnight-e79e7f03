@@ -1,4 +1,8 @@
+"""FridgeMidnight entry: write the one-sentence entry to disk."""
+
 import os
+
+OUTPUT = "/output/entry.txt"
 
 LINE = (
     "Opening the fridge at midnight, I sniff the leftovers "
@@ -7,8 +11,8 @@ LINE = (
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    os.makedirs(os.path.dirname(OUTPUT), exist_ok=True)
+    with open(OUTPUT, "w", encoding="utf-8") as f:
         f.write(LINE)
 
 
